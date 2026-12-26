@@ -811,6 +811,7 @@ void UpdateBill(Room* room)
     while (true) {
     try {
         if (reload) {
+            reload = false;
             int st, en;
             if (fromM == "") st = 0;
             else {
@@ -826,7 +827,7 @@ void UpdateBill(Room* room)
             for (int i = en - 1; i >= st; i--) sBills.push_back(const_cast<MonthlyBill*>(&bills[i]));
             SortBills(sortChoice, sBills);
             fBills = FilterBills(filterChoice, sBills);
-            reload = false;
+            
             redraw = true;
         }
         if (redraw) {
@@ -912,25 +913,26 @@ void UpdateBill(Room* room)
         if (selection == ALL) {
             bool result = allBtn(key);
             if (result) {
-                bool confirm = WarningBox::Warning(36, "CANH BAO", 
+                redraw = true;
+                bool confirm = WarningBox::Warning(36, "CANH BAO",
                         "Xac nhan thanh toan toan bo hoa don", "XAC NHAN", "HUY");
                 if (confirm) {
                     for (auto& bill : sBills) bill->isPaid = true;
-                    redraw = true;
+                    fBills = FilterBills(filterChoice, sBills);
                 }
             }
         }
         if (selection == FROM) {
             fromBox(key);
-            if (key == Console::ENTER && !fromM.empty()) {
-                month1 = SToMonth(fromM);
+            if (key == Console::ENTER) {
+                if (!fromM.empty()) month1 = SToMonth(fromM);
                 reload = true;
             }
         }
         if (selection == TO) {
             toBox(key);
-            if (key == Console::ENTER && !toM.empty()) {
-                month2 = SToMonth(toM);
+            if (key == Console::ENTER) {
+                if (!toM.empty()) month2 = SToMonth(toM);
                 reload = true;
             }
         }
