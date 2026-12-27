@@ -380,6 +380,7 @@ void Room::RemoveBill(const Month& month)
     int index = this->GetBillIndex(month);
     if (index == -1) return;
     if (this->monthlyBills[index].isPaid) return;
+    if (index != int(this->monthlyBills.size()) - 1) throw runtime_error("Chi duoc xoa hoa don moi nhat: thang "+ to_string(this->monthlyBills.back().month));
     this->monthlyBills.erase(this->monthlyBills.begin() + index);
 }
 void Room::UpdateBill(const MonthlyBill& bill)

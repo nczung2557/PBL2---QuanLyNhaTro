@@ -445,10 +445,15 @@ void ManageBillsInMonth(Nhatro& nhatro, NavigationBox& navBox, Console::Key& key
                 bool confirm = WarningBox::Warning(36, "CANH BAO", 
                     "Xac nhan xoa toan bo", "XAC NHAN", "HUY");
                 if (confirm) {
+                    string skipped;
                     for (auto& bim : fBillsInMonth) {
-                        if (bim.room) bim.room->RemoveBill(month);
+                        if (!bim.room) continue;
+                        try { bim.room->RemoveBill(month); }
+                        catch (const exception&) { skipped += bim.room->GetId() + " "; }
                     }
                     reload = true;
+                    if (!skipped.empty())
+                        error = "Khong xoa duoc vi da co hoa don thang sau: " + skipped;
                 }
             }
         }

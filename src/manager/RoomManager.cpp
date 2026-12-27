@@ -180,12 +180,27 @@ bool GetRoomForm(int x, int y, Nhatro& nhatro, unique_ptr<Room>& newRoom, Room* 
                 } else if (roomType == RoomType::Studio) {
                     newRoom = make_unique<StudioRoom>(roomId, roomName, capacity, floor);
                 }
-
                 newRoom->SetRentPrice(rentPrice ? rentPrice : newRoom->GetStdPrice());
                 newRoom->SetElectricIndex(electricIndex);
+                newRoom->SetElectricIndex(electricIndex);
+                newRoom->SetWaterIndex(waterIndex);
                 newRoom->SetWaterIndex(waterIndex);
             }
             else {
+                if (electricIndex != room->GetNewElectricIndex()) {
+                if (!room->IsElectricEditable())
+                    throw runtime_error("Khong duoc sua chi so dien");
+                if (electricIndex < room->GetOldElectricIndex())
+                    throw runtime_error("Chi so dien moi khong duoc nho hon chi so cu: "
+                                        + to_string(room->GetOldElectricIndex()));
+                }
+                if (waterIndex != room->GetNewWaterIndex()) {
+                    if (!room->IsWaterEditable())
+                        throw runtime_error("Khong duoc sua chi so nuoc");
+                    if (waterIndex < room->GetOldWaterIndex())
+                        throw runtime_error("Chi so nuoc moi khong duoc nho hon chi so cu: "
+                                            + to_string(room->GetOldWaterIndex()));
+                }
                 room->SetId(roomId);
                 room->SetName(roomName);
                 room->SetCapacity(capacity);

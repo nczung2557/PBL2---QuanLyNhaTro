@@ -87,8 +87,9 @@ inline void CheckPersonName(string& value)
         }
         else tmp += value[i];
     }
-    while (tmp.back() == ' ') tmp.pop_back();
-    if (!tmp.empty()) value = tmp;
+    while (!tmp.empty() && tmp.back() == ' ') tmp.pop_back();
+    if (tmp.empty()) throw invalid_argument("Ten khong duoc de trong");
+    value = tmp;
 }
 
 inline void CheckCCCD(const string& value)
